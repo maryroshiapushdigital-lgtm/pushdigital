@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Section ── */
+.services-section {
+  width: 100%;
+  padding: 140px 64px 80px;
+  background: #f0f0f5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ── Header ── */
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+
+.services-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0d1b2a;
+  max-width: 460px;
+}
+.services-subtitle {
+  font-size: 0.95rem;
+  color: #5a6a7a;
+  line-height: 1.75;
+  max-width: 340px;
+  text-align: right;
+  padding-top: 6px;
+}
+
+/* ── Grid ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+/* ── Card ── */
+.service-card {
+  background: #ebebf0;
+  border: 1.5px solid #d4d4dc;
+  border-radius: 24px;
+  padding: 36px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  position: relative;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  
+  border-color: #000007;
+  transform: translateY(-4px);
+   transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08),
+              0 0 30px rgba(74, 222, 128, 0.25);
+}
+
+.service-card.active {
+  background: #B9FF66;
+  border-color: #0f0f0e;
+}
+
+.service-card.active:hover {
+ 
+  transform: translateY(-4px);
+}
+
+/* ── Card Top ── */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 36px;
+}
+
+.card-icon {
+  color: #0d1b2a;
+  display: flex;
+  align-items: center;
+   transition: transform 0.3s ease;
+}
+.service-card:hover .card-icon {
+  transform: scale(1.8) rotate(-9deg);
+}
+
+.card-number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #c0c0cc;
+}
+
+.service-card.active .card-number {
+  color: rgba(0, 0, 0, 0.2);
+}
+.card-title,
+.card-desc {
+  transition: all 0.3s ease;
+}
+
+.service-card:hover .card-title {
+  transform: translateY(-2px);
+}
+
+.service-card:hover .card-desc {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+/* ── Card Body ── */
+.card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0d1b2a;
+  margin-bottom: 14px;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: #5a6a7a;
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 32px;
+ 
+}
+
+.service-card.active .card-desc {
+  color: #2a3a1a;
+}
+.service-card {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.6s ease forwards;
+  animation-play-state: paused; /* FIX: don't animate until scrolled into view */
+}
+
+.service-card.visible {
+  animation-play-state: running; /* FIX: JS adds .visible on scroll */
+}
+
+.service-card:nth-child(1) {
+  background: #B9FF66; /* blue */
+  color: #fff;
+  
+}
+.service-card:nth-child(2) {
+  background:#fff; /* blue */
+  color: #fff;
+}
+/* Web Designing & Development (3rd card) */
+.service-card:nth-child(3) {
+  background: #02162c; /* blue */
+  color: #fff;
+}
+
+/* EL Printing (4th card) */
+.service-card:nth-child(4) {
+  background: #02162c;; /* white */
+}
+
+/* Advertising (5th card) */
+.service-card:nth-child(5) {
+  background:  #fff; /* green */
+}
+
+/* Graphic Design (6th card) */
+.service-card:nth-child(6) {
+  background: #B9FF66; /* blue */
+  color: #fff;
+}
+.service-card:nth-child(1) { animation-delay: 0.1s; }
+.service-card:nth-child(2) { animation-delay: 0.2s; }
+.service-card:nth-child(3) { animation-delay: 0.3s; }
+.service-card:nth-child(4) { animation-delay: 0.4s; }
+.service-card:nth-child(5) { animation-delay: 0.5s; }
+.service-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Arrow Button ── */
+.card-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0d1b2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  margin-top: auto;
+  align-self: flex-start;
+  color: #ffffff;
+  transition: transform 0.2s ease;
+ transition: all 0.25s ease;
+}
+
+.service-card:hover .card-btn {
+  transform: translateX(5px) scale(1.1);
+}
+
+.card-btn:hover {
+  transform: scale(1.1);
+}
+
+
+.service-card.active .card-btn {
+  color: #4fd302;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .services-section { padding: 48px 32px; }
+  .services-header { flex-direction: column; gap: 20px; }
+  .services-subtitle { text-align: left; max-width: 100%; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .services-section { padding: 40px 20px; }
+  .services-grid { grid-template-columns: 1fr; }
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* FIX: hide the duplicate navbar rendered inside services-section */
+.services-section > .navbar {
+  display: none;
+}
+.service-card:nth-child(3) .card-title,
+.service-card:nth-child(3) .card-desc,
+.service-card:nth-child(3) .card-number {
+  color: #ffffff;
+}
+.service-card:nth-child(4) .card-title,
+.service-card:nth-child(4) .card-desc,
+.service-card:nth-child(4) .card-number {
+  color: #fdfdfd;
+}

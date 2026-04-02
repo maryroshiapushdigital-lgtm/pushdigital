@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.strategy-section {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #0f1c2e;
+  padding: 100px 0 140px 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+.strategy-container {
+  max-width: 2000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 48px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* ── Header ── */
+.strategy-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4ade80;
+  margin-bottom: 18px;
+}
+
+.strategy-heading {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.strategy-subtext {
+  font-size: 1.05rem;
+  color: #8a9bb0;
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 80px;
+}
+
+/* ── Grid ── */
+.strategy-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 48px;
+  box-sizing: border-box;
+}
+
+/* ── Card ── */
+.strategy-card {
+  position: relative;
+  width: 100%;
+  cursor: default;
+  transition: transform 0.3s ease;
+  padding: 40px 24px 40px 24px;
+  overflow: visible;
+  transition: all 0.3s ease;
+  opacity: 0;
+transform: translateY(40px);
+animation: fadeUp 0.6s ease forwards;
+}
+
+
+.strategy-card:hover {
+  transform: translateY(-6px);
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px rgba(74, 222, 128, 0.2);
+}
+.strategy-card:hover .strategy-card-title {
+  color: #ffffff;
+}
+
+.strategy-card:hover .strategy-card-description {
+  color: #b6c7da;
+}
+
+
+/* ── Background Number ── */
+.strategy-card-number {
+  position: absolute;
+  top: -10px;
+  left: 0px;
+  font-size: 160px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.04);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Card Content ── */
+.strategy-card-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 72px;
+}
+
+/* ── Icon ── */
+.strategy-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+  font-size: 1.75rem;
+  color: #4ade80;
+  transition: all 0.3s ease; 
+  
+}
+.strategy-card:hover {
+  transform: translateY(-6px);
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px rgba(74, 222, 128, 0.2);
+}
+.strategy-card:hover .strategy-card-icon {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* ── Title ── */
+.strategy-card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+/* ── Description ── */
+.strategy-card-description {
+  font-size: 0.95rem;
+  color: #8a9bb0;
+  line-height: 1.85;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .strategy-container {
+    padding: 0 24px;
+  }
+
+  .strategy-heading {
+    font-size: 2.2rem;
+  }
+
+  .strategy-subtext {
+    max-width: 100%;
+  }
+}
+.strategy-card:nth-child(1) { animation-delay: 0.2s; }
+.strategy-card:nth-child(2) { animation-delay: 0.4s; }
+.strategy-card:nth-child(3) { animation-delay: 0.6s; }
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}

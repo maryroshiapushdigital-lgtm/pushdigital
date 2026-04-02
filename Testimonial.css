@@ -1,0 +1,269 @@
+/* ─────────────────────────────────────
+   BASE RESET
+───────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─────────────────────────────────────
+   PAGE
+───────────────────────────────────── */
+.ts-page {
+  position: relative;
+  overflow: visible;
+  background: #0d1b2a;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    isolation: isolate; /* 🔥 FIX layering issues */
+
+}
+
+/* ─────────────────────────────────────
+   LAYER 1 — Blurred background image
+───────────────────────────────────── */
+.ts-bg-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(20px);
+  transform: scale(1.35);
+  animation: ts-bg-in 0.4s ease forwards;
+  transition: background-image 0.6s ease, opacity 0.4s ease;
+  pointer-events: none; /* FIX: was blocking ALL clicks on the page */
+}
+
+.ts-bg-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* background: rgba(10, 20, 40, 0.6); */
+}
+
+@keyframes ts-bg-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─────────────────────────────────────
+   LAYER 3 — Content (sharp, on top)
+───────────────────────────────────── */
+.ts-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ─────────────────────────────────────
+   CLOSE BUTTON
+───────────────────────────────────── */
+.ts-bg-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  line-height: 1;
+}
+
+.ts-bg-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ─────────────────────────────────────
+   QUOTE ICON
+───────────────────────────────────── */
+.ts-quote-icon {
+  font-size: 52px;
+  line-height: 1;
+  color: #4ade80;
+  margin-bottom: 20px;
+  display: block;
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+/* ─────────────────────────────────────
+   LABEL
+───────────────────────────────────── */
+.ts-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #4ade80;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  display: block;
+}
+
+/* ─────────────────────────────────────
+   TESTIMONIAL TEXT
+───────────────────────────────────── */
+.ts-text {
+  font-size: clamp(18px, 2.8vw, 26px);
+  font-weight: 400;
+  color: #f0f4f8;
+  line-height: 1.55;
+  max-width: 680px;
+  margin: 0 auto 36px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ts-text.fade {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* ─────────────────────────────────────
+   AUTHOR BLOCK
+───────────────────────────────────── */
+.ts-author {
+  transition: opacity 0.3s ease;
+}
+
+.ts-author.fade {
+  opacity: 0;
+}
+
+.ts-author-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: #f0f4f8;
+  margin-bottom: 4px;
+}
+
+.ts-author-role {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #7a92a8;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+/* ─────────────────────────────────────
+   CAROUSEL ROW
+───────────────────────────────────── */
+.ts-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* ─────────────────────────────────────
+   ARROW BUTTONS
+───────────────────────────────────── */
+.ts-arrow {
+  background: none;
+  border: none;
+  color: #7a92a8;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 14px;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.ts-arrow:hover {
+  color: #4ade80;
+}
+
+/* ─────────────────────────────────────
+   AVATAR TRACK
+   Pure flex row — no absolute,
+   no translateX, no complex positioning.
+   Avatars sit in a straight horizontal line.
+───────────────────────────────────── */
+.ts-avatars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  height: 80px;
+}
+
+/* ─────────────────────────────────────
+   AVATAR BASE
+   position: relative (NOT absolute).
+   Scale and opacity set via inline style.
+   No translateX — flex handles spacing.
+───────────────────────────────────── */
+.ts-avatar {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: #1e3248;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity   0.35s ease,
+    border-color 0.35s ease,
+    box-shadow   0.35s ease;
+}
+
+/* ─────────────────────────────────────
+   ACTIVE AVATAR (center)
+───────────────────────────────────── */
+.ts-avatar.active {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18);
+}
+
+/* ─────────────────────────────────────
+   AVATAR IMAGE
+───────────────────────────────────── */
+.ts-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* ─────────────────────────────────────
+   AVATAR PLACEHOLDER
+───────────────────────────────────── */
+.ts-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

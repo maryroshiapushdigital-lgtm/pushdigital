@@ -1,0 +1,22 @@
+{
+  "files": {
+    "main.css": "/static/css/main.57ca1d42.css",
+    "main.js": "/static/js/main.0df997d4.js",
+    "static/js/453.ababb8c1.chunk.js": "/static/js/453.ababb8c1.chunk.js",
+    "static/media/studio.jpg": "/static/media/studio.259db862bbc8753647f0.jpg",
+    "static/media/Zebronics.png": "/static/media/Zebronics.98103613dfa927170f20.png",
+    "static/media/Dec.png": "/static/media/Dec.8f2a91fd9d3ff733378e.png",
+    "static/media/Sri.png": "/static/media/Sri.c8e6f6db6516a9eb9210.png",
+    "static/media/edi.png": "/static/media/edi.f5a8253de4090fb4fd67.png",
+    "static/media/Hyundai.png": "/static/media/Hyundai.0f32dfeba10b8456adc6.png",
+    "static/media/Jun.png": "/static/media/Jun.0efe8f58a64e124f7e78.png",
+    "index.html": "/index.html",
+    "main.57ca1d42.css.map": "/static/css/main.57ca1d42.css.map",
+    "main.0df997d4.js.map": "/static/js/main.0df997d4.js.map",
+    "453.ababb8c1.chunk.js.map": "/static/js/453.ababb8c1.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.57ca1d42.css",
+    "static/js/main.0df997d4.js"
+  ]
+}
